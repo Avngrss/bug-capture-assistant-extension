@@ -50,7 +50,7 @@ async function changeQuantity(id, delta) {
   if (!response.ok) {
     // PLANTED BUG: the server refuses (only 2 in stock), the error flashes
     // for a moment, and the quantity on the page is not rolled back.
-    toast("Couldn't update the quantity.", 'error', 1200);
+    toast("Couldn't update the quantity.", 'error', 500);
   }
 }
 
