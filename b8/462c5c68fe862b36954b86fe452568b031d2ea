@@ -1,0 +1,21 @@
+README.md
+  s_588b031d831b8d::t_7471888799661d 24,32
+demo/GUIDE.ru.md
+  s_588b031d831b8d::t_2c771faa351e38 22,197-198
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "b8462c5c68fe862b36954b86fe452568b031d2ea",
+  "prompts": {},
+  "sessions": {
+    "s_588b031d831b8d": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_588b031d831b8d",
+        "model": "unknown"
+      },
+      "human_author": "avngrss <sedow94@mail.ru>"
+    }
+  }
+}
