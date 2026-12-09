@@ -1,0 +1,21 @@
+README.md
+  s_bcd343df14d679::t_98a52194cb46a8 24,32
+demo/GUIDE.ru.md
+  s_bcd343df14d679::t_f0f594a7ea29d5 22,197-198
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "2ecdaaaf8be3b12d843d0881db8281bdfb781607",
+  "prompts": {},
+  "sessions": {
+    "s_bcd343df14d679": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_bcd343df14d679",
+        "model": "unknown"
+      },
+      "human_author": "avngrss <sedow94@mail.ru>"
+    }
+  }
+}
