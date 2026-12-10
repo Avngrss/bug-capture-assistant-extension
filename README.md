@@ -22,14 +22,14 @@ Most "AI bug reporters" try to guess root causes from vague prompts and hallucin
 - **Automatic Evidence Correlation** — Groups user actions, visible UI alerts, console errors, and failed network requests within a 3-second window on the same page into one **Potential bug** card.
 - **Readable Reproduction Steps** — Translates clicks, form submissions, inputs, and page navigations into clean human-readable steps (automatically stripping long query strings and opaque ULID/UUID path segments).
 - **Signal Without Noise** — Captures `HTTP 4xx/5xx`, timeouts, failed requests, and errors hidden inside `HTTP 200` JSON responses, while filtering out background analytics noise (such as `/g/collect`). A request that keeps failing with new query parameters stays one card, and notifications are silent unless you turn on **Play a sound** in Settings.
-- **One-Click Draft Ticket** — **Create ticket** generates a structured Markdown report (`Title`, `Description`, `Steps to Reproduce`, `Actual Result`, `Expected Result`, `Severity`, `Priority`, `Labels`, `Environment`) with the linked screenshot right above it.
+- **One-Click Draft Ticket** — **Create ticket** generates a structured Markdown report (`Title`, `Description`, `Steps to Reproduce`, `Actual Result`, `Expected Result`, `Severity`, `Priority`, `Labels`, `Environment`) with the linked screenshot right above it. Shape the ticket for your tracker in **Settings → Bug ticket template**, with a live preview.
 - **Privacy by Default** — Runs entirely on your machine. Sensitive URL parameters (`token`, `password`, `secret`, `session`, etc.) are redacted automatically, text input values are never stored, and from a response only the error text is kept, never the body. No account, no cloud, and no external API keys required.
 
 ---
 
 ## Quick Install (No Build Required)
 
-1. Download [`releases/bug-capture-assistant-0.3.2-chrome.zip`](./releases/bug-capture-assistant-0.3.2-chrome.zip) (or the same file from [**Releases**](https://github.com/Avngrss/bug-capture-assistant-extension/releases)) and unzip it into a folder on your computer.
+1. Download [`releases/bug-capture-assistant-0.3.3-chrome.zip`](./releases/bug-capture-assistant-0.3.3-chrome.zip) (or the same file from [**Releases**](https://github.com/Avngrss/bug-capture-assistant-extension/releases)) and unzip it into a folder on your computer.
 2. Open **`chrome://extensions`** in Chrome or Edge (114+).
 3. Enable **Developer mode** (top-right toggle).
 4. Click **Load unpacked** and select the unzipped folder (the folder containing `manifest.json`).
