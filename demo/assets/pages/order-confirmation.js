@@ -9,6 +9,17 @@ const button = form.querySelector('button[type="submit"]');
 
 email.value = getUser()?.email ?? '';
 
+// PLANTED BUG: the latest-order request answers 200 with an empty body.
+// response.json() throws, nobody catches it, and the order number says
+// "loading…" forever. Only the console shows what happened.
+async function showOrderNumber() {
+  const response = await api('orders/latest');
+  const order = await response.json();
+  document.getElementById('order-number').textContent = order.number;
+}
+
+showOrderNumber();
+
 function showMessage(text, kind) {
   message.textContent = text;
   message.className = kind === undefined ? 'field-hint' : `field-hint field-hint--${kind}`;

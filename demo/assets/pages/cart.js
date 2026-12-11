@@ -126,6 +126,28 @@ async function loadSummary() {
   return summaryCache;
 }
 
+async function loadRecommendations() {
+  const box = document.getElementById('recs');
+  const response = await api('recommendations');
+  const { banner, products } = await response.json();
+  box.replaceChildren(
+    el('img', { class: 'recs-banner', src: pageUrl(banner.image), alt: banner.alt }),
+    el(
+      'div',
+      { class: 'recs-list' },
+      products.map((product) =>
+        el(
+          'a',
+          { class: 'recs-item', href: pageUrl('shop/') },
+          el('span', { class: 'thumb', style: { '--art': product.color }, 'aria-hidden': 'true' }, product.emoji),
+          el('span', {}, product.name),
+          el('strong', {}, formatPrice(product.price)),
+        ),
+      ),
+    ),
+  );
+}
+
 checkoutLink.addEventListener('click', (event) => {
   if (checkoutLink.getAttribute('aria-disabled') === 'true') {
     event.preventDefault();
@@ -171,3 +193,4 @@ promoForm.addEventListener('submit', async (event) => {
 });
 
 render();
+loadRecommendations();
