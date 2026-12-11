@@ -1,0 +1,21 @@
+README.md
+  s_89ec270d82c56b::t_ced8a6bf3dc12f 24,55,60,73
+examples/README.md
+  s_89ec270d82c56b::t_ae7baff13904a0 7-9
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "e2c2d08a72c34dc2a3471bb2611cda33270acd08",
+  "prompts": {},
+  "sessions": {
+    "s_89ec270d82c56b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2ecca696-777a-497a-a561-8405d6c4d923",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "avngrss <sedow94@mail.ru>"
+    }
+  }
+}
