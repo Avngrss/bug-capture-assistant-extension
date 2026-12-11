@@ -21,7 +21,7 @@ Most "AI bug reporters" try to guess root causes from vague prompts and hallucin
 
 - **Automatic Evidence Correlation** — Groups user actions, visible UI alerts, console errors, and failed network requests within a 3-second window on the same page into one **Potential bug** card.
 - **Readable Reproduction Steps** — Translates clicks, form submissions, inputs, and page navigations into clean human-readable steps (automatically stripping long query strings and opaque ULID/UUID path segments).
-- **Signal Without Noise** — Captures `HTTP 4xx/5xx`, timeouts, failed requests, and errors hidden inside `HTTP 200` JSON responses, while filtering out background analytics noise (such as `/g/collect`). A request that keeps failing with new query parameters stays one card, and notifications are silent unless you turn on **Play a sound** in Settings.
+- **Signal Without Noise** — Captures `HTTP 4xx/5xx`, timeouts, failed requests, errors hidden inside `HTTP 200` JSON responses, and empty JSON bodies, while filtering out background analytics noise (such as `/g/collect`). A request that keeps failing with new query parameters stays one card, and notifications are silent unless you turn on **Play a sound** in Settings.
 - **One-Click Draft Ticket** — **Create ticket** generates a structured Markdown report (`Title`, `Description`, `Steps to Reproduce`, `Actual Result`, `Expected Result`, `Severity`, `Priority`, `Labels`, `Environment`) with the linked screenshot right above it. Shape the ticket for your tracker in **Settings → Bug ticket template**: pick the heading style (Markdown, Jira, Bold or plain text), show, hide, rename and drag blocks into your order, add your own blocks, and watch a live preview.
 - **Privacy by Default** — Runs entirely on your machine. Sensitive URL parameters (`token`, `password`, `secret`, `session`, etc.) are redacted automatically, text input values are never stored, and from a response only the error text is kept, never the body. No account, no cloud, and no external API keys required.
 
@@ -52,12 +52,12 @@ Want a page that is guaranteed to break? [**Corner Shop**](./demo/) is a small d
 | Category    | What is captured                                                                                                                               |
 | ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Console** | `console.error`, uncaught exceptions, and unhandled promise rejections in the monitored tab                                                    |
-| **Network** | Failed `fetch` / `XHR` requests (`HTTP 4xx/5xx`, timeouts, aborted or failed transport), and errors inside successful JSON responses: `HTTP 200` with `"success": false`, `"ok": false`, a non-empty `"error"`, or GraphQL `"errors"` |
+| **Network** | Failed `fetch` / `XHR` requests (`HTTP 4xx/5xx`, timeouts, aborted or failed transport), and errors inside successful JSON responses: `HTTP 200` with `"success": false`, `"ok": false`, a non-empty `"error"`, GraphQL `"errors"`, or an empty JSON body |
 | **UI**      | Visible error elements matching CSS rules in **Settings** (defaults: `[role="alert"]`, `[aria-invalid="true"]`, `[data-testid="error-message"]`, `[data-qa="error-message"]`) |
 
 Need to match custom error banners or toasts on your project? Add your CSS selector under **Settings → Advanced UI issue rules**.
 
-**Errors inside `HTTP 200`.** Some APIs answer `200 OK` and report the failure in the body, so the request looks fine in DevTools. While capture runs, the extension reads JSON responses up to 256 KB on the captured tab, looks only at top-level fields such as `success`, `ok`, `status`, `error`, and `errors`, and keeps only the error text. The page still gets its response untouched. If a project uses these fields for something else, **Exclude** the card, or turn the check off in **Settings → Capture**.
+**Errors inside `HTTP 200`.** Some APIs answer `200 OK` and report the failure in the body, or send an empty body where JSON is expected, so the request looks fine in DevTools. While capture runs, the extension reads JSON responses up to 256 KB on the captured tab, looks only at top-level fields such as `success`, `ok`, `status`, `error`, and `errors`, and keeps only the error text. An empty JSON body counts as an error too, except for `204`/`205` answers and `HEAD`/`OPTIONS` requests. The page still gets its response untouched. If a project uses these fields for something else, **Exclude** the card, or turn the check off in **Settings → Capture**.
 
 ---
 
@@ -70,13 +70,7 @@ Five bugs from one test pass on a demo shop, and the ticket for the checkout one
   <img src="./examples/assets/side-panel-ticket.png" alt="Bug ticket screen for the checkout bug" width="300">
 </p>
 
-Full ticket text, exactly as the extension produced it:
-
-- [Product page: stock alert](./examples/product-stock.md)
-- [Checkout: payment fails (alert + console + HTTP 502)](./examples/checkout-payment.md)
-- [Sign in: API fails silently](./examples/login-api.md)
-- [Contact form: validation message](./examples/contact-validation.md)
-- [Settings: unhandled promise rejection](./examples/settings-rejection.md)
+Full ticket text, exactly as the extension produced it: [Checkout: payment fails (alert + console + HTTP 502)](./examples/checkout-payment.md).
 
 ---
 
