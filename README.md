@@ -29,7 +29,7 @@ Most "AI bug reporters" try to guess root causes from vague prompts and hallucin
 
 ## Quick Install (No Build Required)
 
-1. Download [`releases/bug-capture-assistant-0.3.7-chrome.zip`](./releases/bug-capture-assistant-0.3.7-chrome.zip) (or the same file from [**Releases**](https://github.com/Avngrss/bug-capture-assistant-extension/releases)) and unzip it into a folder on your computer.
+1. Download [`releases/bug-capture-assistant-0.3.8-chrome.zip`](./releases/bug-capture-assistant-0.3.8-chrome.zip) (or the same file from [**Releases**](https://github.com/Avngrss/bug-capture-assistant-extension/releases)) and unzip it into a folder on your computer.
 2. Open **`chrome://extensions`** in Chrome or Edge (114+).
 3. Enable **Developer mode** (top-right toggle).
 4. Click **Load unpacked** and select the unzipped folder (the folder containing `manifest.json`).
@@ -44,6 +44,8 @@ Most "AI bug reporters" try to guess root causes from vague prompts and hallucin
 3. Interact with the page normally—click buttons, submit forms, navigate between pages.
 4. Click **Stop and review**.
 5. On any captured bug card, click **Create ticket** → **Copy ticket**, and paste the Markdown into Jira, Linear, GitHub Issues, or your tracker of choice.
+
+After review, **Continue capture** goes on with the same session, and **New capture** starts over (it asks first). **Export bugs (.md)** saves every included bug's ticket in one Markdown file, for example to hand to an AI agent.
 
 Want a page that is guaranteed to break? [**Corner Shop**](./demo/) is a small demo store with planted bugs: run `node demo/serve.mjs` and open http://localhost:4173/.
 
@@ -79,7 +81,7 @@ Full ticket text, exactly as the extension produced it: [Checkout: payment fails
 Today the extension only collects what happened in the tab and formats a draft you can paste. Later I may add:
 
 - A pass to clean up the wording in the draft on your machine (same steps and signals—you still edit before send).
-- Export of a session (screenshot + timeline) for handoff.
+- Export of a session with its screenshots for handoff (today **Export bugs (.md)** saves the tickets as text).
 - Paste helpers for Jira, Linear, or GitHub Issues.
 
 Open an [**Issue**](https://github.com/Avngrss/bug-capture-assistant-extension/issues) if you want one of these sooner.
