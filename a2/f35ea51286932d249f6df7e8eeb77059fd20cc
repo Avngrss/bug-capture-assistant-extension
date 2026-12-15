@@ -1,0 +1,21 @@
+README.md
+  s_734ccdb5a91ca3::t_6fe9170a857645 32
+demo/GUIDE.ru.md
+  s_734ccdb5a91ca3::t_8a09228b0a339c 26,235-236
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "a2f35ea51286932d249f6df7e8eeb77059fd20cc",
+  "prompts": {},
+  "sessions": {
+    "s_734ccdb5a91ca3": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "s_734ccdb5a91ca3",
+        "model": "unknown"
+      },
+      "human_author": "avngrss <sedow94@mail.ru>"
+    }
+  }
+}
