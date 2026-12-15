@@ -64,6 +64,12 @@
               </tr>
               <tr>
                 <td>Cart</td>
+                <td>Open the cart</td>
+                <td>"You may also like" takes a while, and its banner is empty</td>
+                <td>The request took 4.5 s, and the banner image is missing (HTTP 404). One card, two traces</td>
+              </tr>
+              <tr>
+                <td>Cart</td>
                 <td><strong>+</strong> on <em>Ceramic Mug</em> until 3</td>
                 <td>Something red flashes for a second</td>
                 <td>HTTP 409, only 2 in stock. The quantity still says 3</td>
@@ -79,6 +85,12 @@
                 <td>Place the order</td>
                 <td>"Your order is placed"</td>
                 <td><code>POST /api/orders</code> failed with HTTP 500. There is no order</td>
+              </tr>
+              <tr>
+                <td>Order placed</td>
+                <td>Look at the order number</td>
+                <td>"loading…", forever</td>
+                <td>The API answered 200 with an empty body, and the page crashed reading it. One card: the empty answer and the console error</td>
               </tr>
               <tr>
                 <td>Order placed</td>

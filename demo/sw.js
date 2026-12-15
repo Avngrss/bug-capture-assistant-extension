@@ -97,6 +97,15 @@ function json(status, body) {
   });
 }
 
+// An answer that says "JSON" but has no body at all.
+function emptyJson(status) {
+  return new Response(null, {
+    status,
+    statusText: STATUS_TEXT[status] ?? '',
+    headers: { 'Content-Type': 'application/json' },
+  });
+}
+
 function wait(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
@@ -177,6 +186,19 @@ async function handle(request, route, query) {
     return json(200, { productId, quantity });
   }
 
+  if (method === 'GET' && route === 'recommendations') {
+    // PLANTED BUG: the recommendations service takes over 4 seconds, and the
+    // banner it returns points to an image that was never uploaded.
+    await wait(4200);
+    return json(200, {
+      banner: {
+        image: 'assets/promo/autumn-bags.png',
+        alt: 'Autumn sale: −20% on bags',
+      },
+      products: ['backpack', 'sunglasses', 'notebook'].map(findProduct),
+    });
+  }
+
   if (method === 'POST' && route === 'cart/summary') {
     const { items } = await readBody(request);
     const subtotal = (Array.isArray(items) ? items : []).reduce(
@@ -219,6 +241,13 @@ async function handle(request, route, query) {
     // PLANTED BUG: every order fails, and the checkout page never checks the
     // status, so the customer still sees the confirmation page.
     return json(500, { error: 'payment_gateway_timeout' });
+  }
+
+  if (method === 'GET' && route === 'orders/latest') {
+    // PLANTED BUG: there is no order (it failed at checkout), and the API
+    // answers 200 with an empty body instead of 404. The page tries to read
+    // the JSON and crashes.
+    return emptyJson(200);
   }
 
   if (method === 'POST' && route === 'newsletter') {

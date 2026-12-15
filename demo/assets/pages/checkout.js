@@ -91,6 +91,11 @@ form.addEventListener('submit', async (event) => {
     body: {
       items: getCart(),
       delivery: form.delivery.value,
+      payment: {
+        cardNumber: form.cardNumber.value,
+        expiry: form.cardExpiry.value,
+        cvc: form.cardCvc.value,
+      },
     },
   });
   await wait(1200);
