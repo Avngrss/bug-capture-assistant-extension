@@ -78,10 +78,12 @@ Full ticket text, exactly as the extension produced it: [Checkout: payment fails
 
 ## What's next
 
-Today the extension only collects what happened in the tab and formats a draft you can paste. Later I may add:
+What I plan to add:
 
-- A pass to clean up the wording in the draft on your machine (same steps and signals—you still edit before send).
-- Paste helpers for Jira, Linear, or GitHub Issues.
+- **Send to a tracker.** Today you move a ticket by hand: **Copy ticket**, or the `.md` / `.zip` file. Next: send it to Jira, YouTrack or another tracker right from the bug card.
+- **Ticket wording with AI.** Today the ticket is built by rules, without AI, and the wording can be dry. AI will only even out the text: steps, requests and responses stay as recorded.
+- **Several tabs.** Today capture follows one tab. When a scenario opens a new one, for example a payment page or a link from an email, the actions and errors there stay out of the session.
+- **Session history.** Today **New capture** replaces the last session, and you can't go back to it. Next: a list of past sessions, to open yesterday's bugs and export them again.
 
 Open an [**Issue**](https://github.com/Avngrss/bug-capture-assistant-extension/issues) if you want one of these sooner.
 

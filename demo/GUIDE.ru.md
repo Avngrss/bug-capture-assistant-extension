@@ -235,7 +235,7 @@ Corner Shop — учебный магазин с заложенными бага
 | Карточки не появляются | Проверь, что идёт запись (Capturing this tab) и что стоит версия 0.3.10 |
 | Тост бага 4 не попал в карточку | Скорее всего, стоит старая версия 0.1.0. Поставь 0.3.10 |
 | Нет карточки бага 3 или блока Request Details | Стоит версия ниже 0.3.7, или в Settings выключены «Flag slow requests», «Catch images, scripts and styles that fail to load» или «Keep request and response bodies of failed requests» |
-| Нет карточки бага 8 | Стоит версия ниже 0.3.0, или в Settings → Capture выключено «Catch errors inside successful JSON responses» |
+| Нет карточки бага 8 | Стоит версия ниже 0.3.0, или в Settings → Capture выключено «Catch errors and empty bodies in successful JSON responses (HTTP 2xx)» |
 | Начать заново | В панели **Delete session**, на странице F5 и **Reset demo**, затем снова вход и Start capture |
 
 ## Где менять баги

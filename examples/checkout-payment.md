@@ -2,7 +2,7 @@
 
 Pay sends `POST /api/payments`, the server answers 502, the page logs `console.error` and shows an alert. All three land in one card.
 
-```markdown
+````markdown
 ## Title
 [Checkout] Payment could not be processed. Please try again later.
 
@@ -11,7 +11,7 @@ After clicking “Pay” on Checkout, the page shows “Payment could not be pro
 
 Shown as a page alert.
 
-Also captured: The POST request to /api/payments fails with HTTP 502. The browser console shows an error: “Payment request failed with status 502”.
+Also captured: The browser console shows an error: “Payment request failed with status 502”. The POST request to /api/payments fails with HTTP 502.
 
 ## Steps to Reproduce
 1. Open the product page.
@@ -26,6 +26,14 @@ The page shows “Payment could not be processed. Please try again later.”
 ## Expected Result
 The operation should complete without this error.
 
+## Request Details
+POST /api/payments → HTTP 502 · 0.0 s
+
+Response body:
+```
+{"error":"gateway"}
+```
+
 ## Severity
 Major
 
@@ -39,4 +47,4 @@ ui, console, api, checkout
 URL: https://demo-toolshop.test/checkout
 Browser: Chrome 156
 OS: Windows 10
-```
+````
