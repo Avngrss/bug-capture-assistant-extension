@@ -1,0 +1,23 @@
+examples/checkout-payment.md
+  s_89ec270d82c56b::t_5f547b59a047d9 5,14,29-36,50
+README.md
+  s_89ec270d82c56b::t_e37c6c5051a60f 81,83-86
+demo/GUIDE.ru.md
+  s_89ec270d82c56b::t_bad6d0f3e4b563 238
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.5",
+  "base_commit_sha": "9e04e54fb5101ccec71a1558bd5a2a58df1c179e",
+  "prompts": {},
+  "sessions": {
+    "s_89ec270d82c56b": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "2ecca696-777a-497a-a561-8405d6c4d923",
+        "model": "unknown"
+      },
+      "human_author": "avngrss <sedow94@mail.ru>"
+    }
+  }
+}
